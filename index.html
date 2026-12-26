@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta name="theme-color" content="#050706">
+
+    <meta
+        name="description"
+        content="Meet strangers anonymously."
+    >
+
+    <title>Stranexa — Meet the unknown.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- SPACE BACKGROUND -->
+
+    <div class="space">
+        <div class="stars"></div>
+        <div class="shooting-star"></div>
+    </div>
+
+
+    <!-- MAIN APP -->
+
+    <div class="app">
+
+
+        <!-- LEFT PANEL -->
+
+        <section class="welcome-panel">
+
+            <div class="planet"></div>
+
+
+            <!-- NAVBAR -->
+
+            <header class="navbar">
+
+                <div class="logo">
+
+                    <div class="logo-icon">
+                        S
+                    </div>
+
+                    <h2>
+                        stranexa<span>.</span>
+                    </h2>
+
+                </div>
+
+                <div class="online-counter">
+
+                    <span class="online-dot"></span>
+
+                    <span id="onlineCount">
+                        0
+                    </span>
+
+                    Online
+
+                </div>
+
+            </header>
+
+
+            <!-- HERO -->
+
+            <main class="hero">
+
+                <div class="hero-content">
+
+                    <div class="version">
+                        <span></span>
+                        THE INTERNET IS CLOSER THAN YOU THINK.
+                    </div>
+
+                    <h1>
+                        Meet the
+                        <span>unknown.</span>
+                    </h1>
+
+                    <p>
+                        No names. No profiles.
+                        No pressure.
+
+                        <br>
+
+                        Just two strangers
+                        and a conversation.
+                    </p>
+
+                    <button
+                        class="start-btn"
+                        id="startBtn">
+
+                        <span class="btn-text">
+                            Start a conversation
+                        </span>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                    <div class="hero-tagline">
+
+                        <span></span>
+
+                        Anonymous. Random. Real-time.
+
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+
+            <!-- FEATURES -->
+
+            <div class="features">
+
+
+                <div class="feature-card">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round">
+
+                        <circle cx="12" cy="7" r="4"/>
+
+                        <path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>
+
+                    </svg>
+
+                    <h3>Anonymous</h3>
+
+                    <p>
+                        Be yourself without
+                        revealing your identity.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round">
+
+                        <path d="M2 6h3c7 0 7 12 14 12h3"/>
+
+                        <path d="m18 14 4 4-4 4"/>
+
+                        <path d="M2 18h3c7 0 7-12 14-12h3"/>
+
+                        <path d="m18 2 4 4-4 4"/>
+
+                    </svg>
+
+                    <h3>Random</h3>
+
+                    <p>
+                        Someone new is always
+                        one click away.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <path d="m13 2-9 12h8l-1 8 9-12h-8z"/>
+
+                    </svg>
+
+                    <h3>Real-time</h3>
+
+                    <p>
+                        Real people. Real
+                        conversations. Right now.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT PANEL -->
+
+        <section class="chat-panel">
+
+            <header class="chat-header">
+
+                <div class="stranger-profile">
+
+                    <div class="avatar" id="avatar">
+                        ?
+                    </div>
+
+                    <div class="stranger-info">
+
+                        <h3>Stranger</h3>
+
+                        <p>
+
+                            <span
+                                class="status-dot"
+                                id="statusDot">
+                            </span>
+
+                            <span id="statusText">
+                                Ready to explore
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="close-btn"
+                    id="closeBtn"
+                    title="Close chat"
+                    aria-label="Close chat">
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round">
+
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+
+                    </svg>
+
+                </button>
+
+            </header>
+
+
+            <!-- MESSAGES -->
+
+            <div
+                class="chat-messages"
+                id="chatMessages">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>
+                        The world is full of strangers.
+                    </h3>
+
+                    <p>
+                        One conversation can change
+                        everything.
+                    </p>
+
+                    <p class="empty-hint">
+                        Click Start to meet someone new.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TYPING -->
+
+            <div
+                class="typing-indicator"
+                id="typingIndicator">
+
+                <div class="typing-dots">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+                Stranger is typing...
+
+            </div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="chat-controls">
+
+                <form
+                    class="message-form"
+                    id="messageForm">
+
+                    <input
+                        type="text"
+                        id="messageInput"
+                        placeholder="Type a message..."
+                        maxlength="1000"
+                        autocomplete="off"
+                        disabled
+                    >
+
+
+                    <!-- VOICE RECORD TIMER -->
+
+                    <span
+                        class="voice-timer"
+                        id="voiceTimer"
+                        hidden>
+
+                        00:00
+
+                    </span>
+
+
+                    <!-- VOICE RECORD BUTTON -->
+
+                    <button
+                        type="button"
+                        class="voice-btn"
+                        id="voiceBtn"
+                        title="Hold to record"
+                        aria-label="Hold to record"
+                        disabled>
+
+                        <svg
+                            width="23"
+                            height="23"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <rect
+                                x="9"
+                                y="2"
+                                width="6"
+                                height="13"
+                                rx="3"
+                            />
+
+                            <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+
+                            <path d="M12 19v3"/>
+
+                            <path d="M8 22h8"/>
+
+                        </svg>
+
+                    </button>
+
+
+                    <!-- SEND MESSAGE BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="send-btn"
+                        id="sendBtn"
+                        title="Send message"
+                        aria-label="Send message"
+                        disabled>
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <path d="m22 2-7 20-4-9-9-4 20-7Z"/>
+
+                            <path d="M22 2 11 13"/>
+
+                        </svg>
+
+                    </button>
+
+                </form>
+
+
+                <div class="chat-actions">
+
+                    <button
+                        class="stop-btn"
+                        id="stopBtn"
+                        type="button">
+
+                        <span>□</span>
+                        Stop
+
+                    </button>
+
+                    <button
+                        class="next-btn"
+                        id="nextBtn"
+                        type="button">
+
+                        Next Stranger
+                        <span>→</span>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026
+            <strong>Stranexa.</strong>
+            <span>Made for conversations that matter.</span>
+        </p>
+
+        <div class="footer-links">
+            Anonymous by design.
+        </div>
+
+    </footer>
+
+</body>
+</html>
